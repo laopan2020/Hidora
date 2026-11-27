@@ -53,7 +53,7 @@ object GamepadProfile : GadgetProfile {
     override fun spec(context: Context): GadgetSpec = when (activeIdentity(context)) {
         IDENTITY_DINPUT -> GadgetSpec(
             name = gadgetName,
-            usb = usbIdentity(context, IDENTITY_DINPUT).deviceInfo(),
+            usb = usbIdentity(context, IDENTITY_DINPUT).deviceInfo(serialNumber = "42"),
             functions = listOf(
                 HidFunctionSpec(FUNCTION_GAMEPAD, protocol = 0, subclass = 0,
                     reportLength = GamepadReport.REPORT_LENGTH, reportDescriptor = GamepadReport.DESCRIPTOR)
