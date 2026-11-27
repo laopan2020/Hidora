@@ -35,7 +35,7 @@ object KeyboardMouseProfile : GadgetProfile {
             reportLength = KeyboardMouseDescriptors.MOUSE_REPORT_LENGTH, reportDescriptor = KeyboardMouseDescriptors.MOUSE)
         return GadgetSpec(
             name = gadgetName,
-            usb = usbIdentity(context, IDENTITY).deviceInfo(),
+            usb = usbIdentity(context, IDENTITY).deviceInfo(serialNumber = "42"),
             functions = listOf(boot, nkro, mouse)
         )
     }
